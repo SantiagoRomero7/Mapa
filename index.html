@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Mapa conceptual interactivo: Responsabilidad y sus principales tipos." />
+<title>Responsabilidad y sus principales tipos | Mapa conceptual</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3l10 13-10 13L6 16z' fill='none' stroke='%23d9b45b' stroke-width='2.4'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg0: #070b1a;
+    --bg1: #0d1530;
+    --gold: #d9b45b;
+    --gold-soft: #f0d48a;
+    --ink: #e9ecf5;
+    --muted: #9aa3bf;
+    --card: rgba(255, 255, 255, 0.045);
+    --card-border: rgba(255, 255, 255, 0.10);
+    --shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+    --font-head: 'Playfair Display', Georgia, serif;
+    --font-body: 'Inter', system-ui, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--ink);
+    background:
+      radial-gradient(1100px 620px at 82% -10%, rgba(217, 180, 91, 0.10), transparent 60%),
+      radial-gradient(900px 600px at 8% 108%, rgba(64, 104, 220, 0.14), transparent 60%),
+      linear-gradient(160deg, var(--bg0) 0%, var(--bg1) 55%, var(--bg0) 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(0, 0, 0, 0.38) 100%);
+  }
+
+  #particles { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+
+  #progress {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    z-index: 60;
+    background: transparent;
+    pointer-events: none;
+  }
+  #progress span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, var(--gold), var(--gold-soft), var(--gold));
+    box-shadow: 0 0 12px rgba(217, 180, 91, .6);
+    transition: width .12s linear;
+  }
+
+  .wrap { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- Header ---------- */
+  header { text-align: center; padding: 52px 24px 8px; animation: fadeDown .9s ease both; }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 11.5px;
+    letter-spacing: .44em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+    opacity: .9;
+    margin-bottom: 16px;
+  }
+  .eyebrow::before, .eyebrow::after {
+    content: "";
+    width: 46px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold));
+  }
+  .eyebrow::after { transform: scaleX(-1); }
+
+  h1 {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: clamp(30px, 4.6vw, 52px);
+    line-height: 1.14;
+    background: linear-gradient(115deg, #fff 30%, var(--gold-soft) 55%, var(--gold) 80%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  .subtitle {
+    margin: 16px auto 0;
+    max-width: 660px;
+    color: var(--muted);
+    font-size: 15.5px;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+  .subtitle em { color: var(--gold-soft); font-style: normal; }
+
+  .scroll-cue {
+    margin-top: 26px;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: rgba(154, 163, 191, .75);
+    font-size: 10.5px;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+  }
+  .mouse {
+    width: 22px; height: 36px;
+    border: 1.5px solid rgba(217, 180, 91, .55);
+    border-radius: 12px;
+    position: relative;
+  }
+  .mouse::after {
+    content: "";
+    position: absolute;
+    top: 6px; left: 50%;
+    width: 3px; height: 7px;
+    margin-left: -1.5px;
+    border-radius: 3px;
+    background: var(--gold);
+    animation: wheel 1.8s ease-in-out infinite;
+  }
+
+  /* ---------- Mapa radial ---------- */
+  .map-section { position: relative; }
+
+  .section-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin: 34px 0 6px;
+    font-family: var(--font-head);
+    font-size: clamp(17px, 2.4vw, 21px);
+    font-weight: 600;
+    color: var(--gold-soft);
+    letter-spacing: .04em;
+  }
+  .section-title::before, .section-title::after {
+    content: "";
+    height: 1px;
+    width: min(90px, 14vw);
+    background: linear-gradient(90deg, transparent, var(--gold));
+  }
+  .section-title::after { transform: scaleX(-1); }
+
+  #mapArea {
+    position: relative;
+    height: clamp(520px, 76vh, 720px);
+    margin-top: 4px;
+  }
+
+  #mapSvg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .line {
+    fill: none;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    opacity: .55;
+    filter: drop-shadow(0 0 6px var(--lc));
+    transition: opacity .3s, stroke-width .3s;
+  }
+  .line.drawn { animation: drawLine 1.1s ease forwards; }
+  .mapArea.hovering .line.off { opacity: .10; }
+  .mapArea.hovering .line.on { opacity: .95; stroke-width: 3.2; }
+
+  .hub {
+    position: absolute;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    width: 172px; height: 172px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 32% 28%, rgba(255,255,255,.14), transparent 42%),
+      radial-gradient(circle at 50% 50%, rgba(217,180,91,.16), rgba(217,180,91,.03) 70%);
+    border: 1.5px solid rgba(217, 180, 91, .55);
+    box-shadow:
+      0 0 0 10px rgba(217,180,91,.05),
+      0 0 60px rgba(217,180,91,.28),
+      var(--shadow),
+      inset 0 0 42px rgba(217,180,91,.10);
+    backdrop-filter: blur(6px);
+    z-index: 3;
+    cursor: pointer;
+    transition: transform .35s ease, box-shadow .35s ease;
+    animation: hubPulse 4.5s ease-in-out infinite;
+  }
+  .hub:hover, .hub:focus-visible {
+    transform: translate(-50%,-50%) scale(1.045);
+    outline: none;
+    box-shadow: 0 0 0 16px rgba(217,180,91,.08), 0 0 90px rgba(217,180,91,.42), var(--shadow), inset 0 0 42px rgba(217,180,91,.16);
+  }
+  .hub .ring {
+    position: absolute; inset: -26px;
+    border-radius: 50%;
+    border: 1px dashed rgba(217,180,91,.35);
+    animation: spin 26s linear infinite;
+  }
+  .hub .ring2 {
+    position: absolute; inset: -46px;
+    border-radius: 50%;
+    border: 1px dashed rgba(217,180,91,.16);
+    animation: spin 40s linear infinite reverse;
+  }
+  .hub .hi { font-size: 10.5px; letter-spacing: .34em; text-transform: uppercase; color: var(--gold-soft); }
+  .hub .hm { font-family: var(--font-head); font-size: 21px; font-weight: 700; letter-spacing: .02em; margin: 5px 0 2px; }
+  .hub .ht { font-size: 11px; color: var(--muted); font-weight: 400; max-width: 112px; line-height: 1.45; }
+
+  .node {
+    position: absolute;
+    width: 232px;
+    min-height: 126px;
+    padding: 20px 20px 16px;
+    border-radius: 18px;
+    background:
+      radial-gradient(120px 90px at 92% 0%, color-mix(in srgb, var(--nc) 12%, transparent), transparent 70%),
+      linear-gradient(165deg, rgba(255,255,255,.075), rgba(255,255,255,.025) 55%);
+    border: 1px solid var(--card-border);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(10px);
+    cursor: pointer;
+    transition: transform .32s cubic-bezier(.22,1,.36,1), box-shadow .32s, border-color .32s;
+    opacity: 0;
+    z-index: 2;
+  }
+  .node.show { animation: nodeIn .7s cubic-bezier(.22,1,.36,1) forwards; }
+  .node.settled { opacity: 1; }
+  .node:focus-visible { outline: 2px solid var(--nc); outline-offset: 3px; }
+  .node:hover, .node:active {
+    transform: translateY(-8px) scale(1.03);
+    border-color: var(--nc);
+    box-shadow: 0 26px 60px rgba(0,0,0,.5), 0 0 34px color-mix(in srgb, var(--nc) 34%, transparent);
+  }
+  .node:active { transform: translateY(-3px) scale(.99); }
+  .node .accent {
+    position: absolute;
+    top: 0; left: 18px; right: 18px;
+    height: 3px;
+    border-radius: 0 0 6px 6px;
+    background: linear-gradient(90deg, transparent, var(--nc), transparent);
+  }
+  .node .nhead { display: flex; align-items: center; gap: 12px; }
+  .node .nico {
+    flex: 0 0 auto;
+    width: 42px; height: 42px;
+    border-radius: 13px;
+    display: grid; place-items: center;
+    font-size: 20px;
+    background: color-mix(in srgb, var(--nc) 16%, transparent);
+    border: 1px solid color-mix(in srgb, var(--nc) 45%, transparent);
+    box-shadow: inset 0 0 14px color-mix(in srgb, var(--nc) 14%, transparent);
+  }
+  .node h3 { font-family: var(--font-head); font-size: 16.5px; font-weight: 600; line-height: 1.25; }
+  .node .ntag { margin-top: 10px; font-size: 12.4px; color: var(--muted); line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .node .nfoot {
+    margin-top: 12px;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--nc);
+    display: inline-flex; align-items: center; gap: 7px;
+    position: relative;
+  }
+  .node .nfoot::after {
+    content: "";
+    position: absolute;
+    left: 0; bottom: -4px;
+    width: 100%; height: 1px;
+    background: var(--nc);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .3s ease;
+    opacity: .6;
+  }
+  .node:hover .nfoot::after { transform: scaleX(1); }
+  .node .nfoot .arr { transition: transform .3s; }
+  .node:hover .nfoot .arr { transform: translateX(5px); }
+  .node .bump { position: absolute; top: -10px; left: 50%; transform: translateX(-50%); width: 10px; height: 20px; background: var(--nc); border-radius: 6px; box-shadow: 0 0 14px var(--nc); opacity: .9; }
+
+  .hint {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12.5px;
+    letter-spacing: .08em;
+    margin-top: 2px;
+    animation: fadeUp .8s 1.4s ease both;
+  }
+  .hint .dot { color: var(--gold); animation: pulseDot 2.2s ease-in-out infinite; }
+
+  /* ---------- Pillars ---------- */
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin: 22px 0 34px;
+  }
+  .pillar {
+    position: relative;
+    border-radius: 16px;
+    padding: 22px 20px 20px;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    backdrop-filter: blur(8px);
+    transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  .pillar.show { animation: pillarIn .7s ease forwards; }
+  .pillar.settled { opacity: 1; transform: none; }
+  .pillar:hover { transform: translateY(-5px); border-color: rgba(217,180,91,.4); box-shadow: 0 20px 44px rgba(0,0,0,.4); }
+  .pillar:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  .pillar .picon { font-size: 21px; margin-bottom: 10px; display: block; }
+  .pillar h4 { font-family: var(--font-head); font-size: 16px; font-weight: 600; margin-bottom: 8px; color: var(--gold-soft); }
+  .pillar p { font-size: 13px; color: var(--muted); line-height: 1.65; }
+  .pillar p b { color: var(--ink); font-weight: 500; }
+
+  /* ---------- Footer ---------- */
+  footer { text-align: center; padding: 10px 0 46px; }
+  .fdiv { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 22px; }
+  .fdiv span { height: 1px; width: min(130px, 20vw); background: linear-gradient(90deg, transparent, rgba(217,180,91,.55)); }
+  .fdiv span:last-child { transform: scaleX(-1); }
+  .fdiv i { color: var(--gold); font-style: normal; font-size: 13px; }
+  .fcredit {
+    font-family: var(--font-head);
+    font-size: 15px;
+    letter-spacing: .06em;
+    color: var(--muted);
+  }
+  .fcredit b {
+    font-weight: 700;
+    color: transparent;
+    background: linear-gradient(115deg, var(--gold-soft), var(--gold));
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+  .fnote { margin-top: 7px; color: rgba(154,163,191,.62); font-size: 12px; letter-spacing: .05em; }
+  .fnote span { color: var(--gold); }
+
+  /* ---------- Modal ---------- */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(4, 7, 18, .74);
+    backdrop-filter: blur(9px);
+    display: grid;
+    place-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .35s ease;
+  }
+  .overlay.open { opacity: 1; pointer-events: auto; }
+
+  .sheet {
+    position: relative;
+    width: min(760px, 92vw);
+    max-height: 84vh;
+    overflow-y: auto;
+    border-radius: 22px;
+    background:
+      radial-gradient(500px 220px at 85% -10%, color-mix(in srgb, var(--mc) 16%, transparent), transparent 70%),
+      linear-gradient(170deg, rgba(20,28,56,.97), rgba(9,13,30,.98));
+    border: 1px solid rgba(255,255,255,.12);
+    box-shadow: 0 40px 120px rgba(0,0,0,.65);
+    padding: 40px 40px 30px;
+    transform: translateY(30px) scale(.97);
+    transition: transform .4s cubic-bezier(.22,1,.36,1);
+  }
+  .overlay.open .sheet { transform: translateY(0) scale(1); }
+
+  .sheet .sbar { height: 4px; border-radius: 4px; margin: -40px -40px 24px; background: linear-gradient(90deg, transparent, var(--mc), transparent); }
+  .sheet .close {
+    position: absolute;
+    top: 18px; right: 18px;
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.16);
+    background: rgba(255,255,255,.06);
+    color: var(--ink);
+    font-size: 16px;
+    cursor: pointer;
+    transition: transform .25s, background .25s;
+    display: grid; place-items: center;
+    z-index: 2;
+  }
+  .sheet .close:hover { transform: rotate(90deg) scale(1.06); background: rgba(255,255,255,.12); }
+  .sheet .close:focus-visible { outline: 2px solid var(--mc); outline-offset: 2px; }
+
+  .sheet .shead { display: flex; align-items: center; gap: 16px; padding-right: 46px; }
+  .sheet .sico {
+    width: 54px; height: 54px;
+    flex: 0 0 auto;
+    border-radius: 16px;
+    display: grid; place-items: center;
+    font-size: 26px;
+    background: color-mix(in srgb, var(--mc) 18%, transparent);
+    border: 1px solid color-mix(in srgb, var(--mc) 50%, transparent);
+    box-shadow: inset 0 0 18px color-mix(in srgb, var(--mc) 16%, transparent);
+  }
+  .sheet h2 { font-family: var(--font-head); font-size: clamp(22px, 3.4vw, 30px); font-weight: 700; line-height: 1.2; }
+  .sheet .sdesc { margin-top: 18px; font-size: 15px; color: #cdd3e6; line-height: 1.8; font-weight: 300; }
+  .sheet .sdesc b { color: var(--gold-soft); font-weight: 600; }
+
+  .sheet .subs { display: grid; gap: 12px; margin-top: 24px; }
+  .sheet .sub {
+    border-radius: 14px;
+    padding: 16px 18px;
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.09);
+    opacity: 0;
+    transform: translateY(12px);
+    animation: subIn .5s ease forwards;
+  }
+  .sheet .sub:nth-child(1) { animation-delay: .05s; }
+  .sheet .sub:nth-child(2) { animation-delay: .14s; }
+  .sheet .sub:nth-child(3) { animation-delay: .23s; }
+  .sheet .sub h5 { font-family: var(--font-head); font-size: 15.5px; color: var(--gold-soft); margin-bottom: 6px; font-weight: 600; }
+  .sheet .sub p { font-size: 13.6px; color: var(--muted); line-height: 1.7; }
+
+  .sheet .snote {
+    margin-top: 26px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255,255,255,.08);
+    font-size: 12px;
+    color: rgba(154,163,191,.66);
+    letter-spacing: .04em;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .sheet .snote .key { display: inline-flex; align-items: center; gap: 7px; }
+  .sheet .snote kbd {
+    font-family: var(--font-body);
+    font-size: 10.5px;
+    padding: 2px 7px;
+    border-radius: 5px;
+    border: 1px solid rgba(255,255,255,.18);
+    background: rgba(255,255,255,.06);
+    color: var(--muted);
+  }
+  .sheet .snote span.g { color: var(--gold); }
+
+  .sheet::-webkit-scrollbar { width: 8px; }
+  .sheet::-webkit-scrollbar-thumb { background: rgba(255,255,255,.14); border-radius: 8px; }
+  .sheet::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,.22); }
+
+  /* ---------- Animations ---------- */
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-22px); } to { opacity: 1; transform: none; } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  @keyframes nodeIn { from { opacity: 0; transform: scale(.5) translateY(18px); } to { opacity: 1; transform: none; } }
+  @keyframes pillarIn { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+  @keyframes subIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  @keyframes drawLine { from { stroke-dashoffset: 700; opacity: 0; } to { stroke-dashoffset: 0; opacity: var(--lo, .55); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes hubPulse { 0%, 100% { box-shadow: 0 0 0 10px rgba(217,180,91,.05), 0 0 60px rgba(217,180,91,.28), var(--shadow), inset 0 0 42px rgba(217,180,91,.10); } 50% { box-shadow: 0 0 0 16px rgba(217,180,91,.08), 0 0 85px rgba(217,180,91,.4), var(--shadow), inset 0 0 46px rgba(217,180,91,.15); } }
+  @keyframes wheel { 0% { opacity: 0; transform: translateY(0); } 35% { opacity: 1; } 100% { opacity: 0; transform: translateY(14px); } }
+  @keyframes pulseDot { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1100px) {
+    .node { width: 208px; }
+    #mapArea { height: clamp(480px, 70vh, 640px); }
+  }
+
+  @media (max-width: 900px) {
+    header { padding-top: 40px; }
+    .subtitle { font-size: 14.5px; }
+    .scroll-cue { display: none; }
+    #mapArea { height: auto; }
+    .hub {
+      position: relative;
+      left: auto; top: auto;
+      transform: none;
+      margin: 26px auto 24px;
+      width: 148px; height: 148px;
+      animation: none;
+    }
+    .hub:hover, .hub:focus-visible { transform: scale(1.045); }
+    .hub .ring { inset: -22px; }
+    .hub .ring2 { inset: -38px; }
+    .nodes-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; padding-bottom: 6px; }
+    .node { position: relative !important; left: auto !important; top: auto !important; width: auto; min-height: 0; }
+    #mapSvg { display: none; }
+    .node .bump { display: none; }
+    .node:hover, .node:active { transform: translateY(-5px) scale(1.02); }
+    .node:active { transform: translateY(-2px) scale(.99); }
+    .pillars { grid-template-columns: repeat(2, 1fr); }
+    .hint { display: none; }
+  }
+
+  @media (max-width: 560px) {
+    .wrap { padding: 0 16px; }
+    h1 { font-size: clamp(26px, 7vw, 34px); }
+    .eyebrow { letter-spacing: .3em; }
+    .eyebrow::before, .eyebrow::after { width: 26px; }
+    .nodes-grid { grid-template-columns: 1fr; gap: 12px; }
+    .pillars { grid-template-columns: 1fr; gap: 12px; }
+    .section-title { margin-top: 28px; }
+    .sheet { padding: 34px 22px 24px; border-radius: 18px; max-height: 88vh; }
+    .sheet .sbar { margin: -34px -22px 20px; }
+    .sheet .shead { flex-direction: column; align-items: flex-start; gap: 12px; padding-right: 0; }
+    .sheet h2 { font-size: 23px; }
+    .sheet .snote { flex-direction: column; align-items: flex-start; }
+    .fnote { padding: 0 20px; line-height: 1.6; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+<div id="progress"><span></span></div>
+
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">Mapa conceptual</div>
+    <h1>Responsabilidad y sus<br />principales tipos</h1>
+    <p class="subtitle">
+      La <em>responsabilidad</em> es el arte de cumplir las obligaciones con cuidado y responder ante la
+      confianza que los demás depositan en nosotros. Haz clic en cada nodo para explorar sus tipos.
+    </p>
+    <div class="scroll-cue">
+      <div class="mouse"></div>
+      <span>Explora</span>
+    </div>
+  </header>
+
+  <section class="map-section">
+    <div class="section-title">El mapa</div>
+    <div id="mapArea">
+      <svg id="mapSvg" viewBox="0 0 1000 720" preserveAspectRatio="none"></svg>
+
+      <div class="hub" id="hub" tabindex="0" role="button" aria-label="Abrir: ¿Qué es la responsabilidad?" title="Clic para ver el significado">
+        <span class="ring"></span>
+        <span class="ring2"></span>
+        <span class="hi">El valor</span>
+        <span class="hm">Responsabilidad</span>
+        <span class="ht">Cumplir obligaciones y cuidar de sí y de los demás</span>
+      </div>
+
+      <div class="nodes-grid" id="nodesGrid"></div>
+    </div>
+    <p class="hint"><span class="dot">✦</span> Pasa el cursor y haz clic en cada nodo para descubrir sus detalles <span class="dot">✦</span></p>
+  </section>
+
+  <section class="pillars-section">
+    <div class="section-title">Los cimientos del concepto</div>
+    <div class="pillars" id="pillars"></div>
+  </section>
+
+  <footer>
+    <div class="fdiv"><span></span><i>✦</i><span></span></div>
+    <p class="fcredit">Desarrollado por <b>Santiago Romero Saavedra</b></p>
+    <p class="fnote">Mapa conceptual interactivo · Basado en la presentación <span>«Responsabilidad»</span></p>
+  </footer>
+</div>
+
+<!-- Modal -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<script>
+/* ================= Datos ================= */
+const TYPES = [
+  {
+    id: "social",
+    name: "Responsabilidad social",
+    color: "#4fd1c5",
+    icon: "🌍",
+    short: "Compromiso de todo individuo hacia los demás y la sociedad en su conjunto.",
+    desc: "La responsabilidad social es el <b>compromiso, obligación y deber</b> que poseen los individuos, miembros de una sociedad o empresa, de contribuir voluntariamente para una <b>sociedad más justa</b> y de proteger el ambiente. Se manifiesta en tres grandes dimensiones:",
+    subs: [
+      {
+        t: "Responsabilidad social individual",
+        d: "Es aquella que llevamos a cabo desde lo que aprendemos en el entorno familiar: el valor de las cosas y las repercusiones que tienen los actos de cada individuo ante la sociedad. Acciones del día a día como cumplir con el pago de impuestos, separar la basura en orgánica e inorgánica, dar mantenimiento a los vehículos para disminuir contaminantes o reducir el uso de envases desechables. Todo lo que haces repercute, de un modo u otro, en la sociedad."
+      },
+      {
+        t: "Responsabilidad social empresarial (RSE)",
+        d: "Se refiere a las acciones que realizan las empresas o corporativos con repercusión sobre la sociedad. Está relacionada con la productividad, la reducción de costos y la obtención de beneficios <b>sin caer en la explotación ni la afectación del medio ambiente</b>. Ejemplos: campañas de reforestación, recolección de basura, reglas de ahorro de energía y separación de residuos."
+      },
+      {
+        t: "Responsabilidad social pública o gubernamental",
+        d: "Es la que tienen las instituciones y administraciones encargadas de diseñar y ejecutar políticas públicas. Está ligada a leyes, decretos y regulaciones que repercuten en el entorno natural y social, además de acciones voluntarias con programas de participación."
+      }
+    ]
+  },
+  {
+    id: "civil",
+    name: "Responsabilidad civil",
+    color: "#5b9dff",
+    icon: "⚖️",
+    short: "Obligación de resarcir a otra persona por el daño causado, accidental o intencional.",
+    desc: "Es la obligación de <b>reparar los daños y perjuicios</b> causados a una persona o grupo de personas. El daño puede ser provocado por un incumplimiento contractual o por un hecho lesivo sin vínculo contractual previo, y la reparación abarca tanto la <b>reparación in natura</b> (colocar al perjudicado en la situación anterior al hecho) como el <b>equivalente monetario</b>, que generalmente es el pago de una indemnización por daños y perjuicios.",
+    subs: [
+      { t: "Responsabilidad contractual", d: "Surge del incumplimiento de un contrato o vínculo contractual previamente establecido entre las partes." },
+      { t: "Responsabilidad extracontractual", d: "Deriva de la ocurrencia de un hecho lesivo sin que exista un vínculo contractual previo entre quien causa el daño y quien lo padece." }
+    ]
+  },
+  {
+    id: "ambiental",
+    name: "Responsabilidad ambiental",
+    color: "#6fcf7a",
+    icon: "🌿",
+    short: "Compromiso de todo individuo hacia el medio ambiente que lo rodea y la naturaleza.",
+    desc: "Es el conjunto de <b>lesiones, más o menos graves</b>, que causa alguna actividad económica o algún estilo de vida en la naturaleza en su conjunto: las otras especies, los ecosistemas y, por lo tanto, la <b>calidad de vida de las futuras generaciones humanas</b>, tanto por acción directa como por inacción.",
+    subs: [
+      { t: "Por acción directa", d: "Cuando las actividades humanas dañan activamente el entorno: contaminación, deforestación, sobreexplotación de recursos, entre otras." },
+      { t: "Por inacción", d: "Cuando la falta de acciones de protección o cuidado permite el deterioro del medio ambiente y de los ecosistemas." }
+    ]
+  },
+  {
+    id: "moral",
+    name: "Responsabilidad moral",
+    color: "#b78bfa",
+    icon: "💎",
+    short: "Compromiso de responder por los actos personales y asumir sus consecuencias.",
+    desc: "Engloba tanto la <b>capacidad como la obligación moral</b> que una persona tiene de responder por las acciones que emprende. Estas deben ser realizadas de manera <b>libre y consciente</b>, ya que sin libertad el ser humano no es responsable total de su comportamiento.",
+    subs: [
+      { t: "Libertad y consciencia", d: "Solo se es plenamente responsable cuando los actos se realizan con libertad y de forma consciente; sin estos elementos, la responsabilidad moral se limita." },
+      { t: "Consecuencias de los actos", d: "Implica asumir los castigos, penas o reconocimientos que traen los actos personales emprendidos." }
+    ]
+  },
+  {
+    id: "laboral",
+    name: "Responsabilidad laboral",
+    color: "#f5a65b",
+    icon: "🛠️",
+    short: "Compromiso del empleador de garantizar condiciones laborales óptimas.",
+    desc: "Es la <b>obligación económica</b> (prestaciones económicas y asistenciales) mediante la cual los trabajadores están protegidos de las <b>contingencias</b> que se ocasionen con causa o con ocasión del trabajo: accidentes de trabajo y enfermedades profesionales, que surgen por la relación laboral o contrato de trabajo. Es la responsabilidad que el <b>empleador</b> debe asegurar a través de una administradora de riesgos profesionales.",
+    subs: [
+      { t: "Protección del trabajador", d: "Garantiza prestaciones económicas y asistenciales que protegen al trabajador ante accidentes de trabajo y enfermedades profesionales." },
+      { t: "Obligación del empleador", d: "El empleador debe asegurar esta protección a través de una administradora de riesgos profesionales, derivada de la relación laboral o contrato de trabajo." }
+    ]
+  },
+  {
+    id: "penal",
+    name: "Responsabilidad penal",
+    color: "#ff6b6b",
+    icon: "🔨",
+    short: "Consecuencia jurídica de un accionar tipificado y penado por ley.",
+    desc: "Es la <b>consecuencia jurídica</b> derivada de la comisión de un hecho tipificado en una ley penal por un sujeto, siempre que dicho hecho sea contrario al orden jurídico (<b>antijurídico</b>) y además <b>punible</b>. Generan responsabilidad penal todas las acciones humanas (entendidas como voluntarias) que lesionen o generen un riesgo de lesión a un bien protegido por el ordenamiento jurídico: vida, integridad física, libertad, honor, orden público, entre otros. La comisión de un delito o falta generará responsabilidad penal.",
+    subs: [
+      { t: "Elementos", d: "Hecho tipificado en ley penal, antijuridicidad y punibilidad; la acción debe ser voluntaria y lesiva a bienes protegidos." },
+      { t: "Bienes jurídicos protegidos", d: "Vida, integridad física, libertad, honor, orden público y demás bienes resguardados por el ordenamiento jurídico." }
+    ]
+  }
+];
+
+const HUB = {
+  icon: "🕊️",
+  title: "¿Qué es la responsabilidad?",
+  color: "#d9b45b",
+  desc: "Responsabilidad es <b>dar cumplimiento a las obligaciones</b> y ser cuidadoso al tomar decisiones o al realizar algo. Es también el hecho de ser responsable de alguien o de algo. En otras palabras, responsabilidad significa <b>cuidar de sí mismo y de los demás</b>, en respuesta a la confianza que las personas depositan entre nosotros. Es un valor y una práctica ética, ya que impacta en la vida familiar, académica, laboral y ciudadana: una persona responsable cumple con sus deberes de manera oportuna y eficiente.",
+  subs: [
+    { t: "Responsabilidad y ética", d: "La responsabilidad es un valor y una práctica ética que impacta en la vida familiar, académica, laboral y ciudadana. Por ejemplo, es responsable una persona puntual en su trabajo, que lleva a cabo las tareas y objetivos asignados de la mejor manera posible." },
+    { t: "El valor de la responsabilidad", d: "Gracias a ella nos cuidamos unos a otros y alcanzamos el desarrollo familiar, comunitario y social. Cuando alguien no es responsable, no solo afecta su propio crecimiento, sino que perjudica a los demás. En la sociedad se espera que las personas actúen de forma responsable, ejerciendo sus derechos y desempeñando sus obligaciones como ciudadanos." },
+    { t: "¿Qué es la irresponsabilidad?", d: "Es el antivalor de la responsabilidad: la incapacidad y falta de voluntad para cumplir con una obligación, compromiso o tarea asignada, de forma voluntaria u obligatoria. También indica las consecuencias de haber llevado a cabo un acto sin considerar previamente sus resultados, como conducir bajo los efectos del alcohol o emitir juicios de valor sin conocer todo lo ocurrido. Demuestra lo poco importante, la comodidad y el desinterés que genera cumplir con las obligaciones, sin considerar que se puede afectar a terceras personas." }
+  ]
+};
+
+const PILLARS = [
+  { icon: "🏛️", t: "Etimología", d: "Del latín <b>responsum</b>, del verbo <b>respondere</b>: el prefijo <b>re-</b> (volver atrás) y <b>spondere</b> (prometer, obligarse, comprometerse)." },
+  { icon: "⚜️", t: "Ética", d: "Es un <b>valor y una práctica ética</b> que impacta en la vida familiar, académica, laboral y ciudadana." },
+  { icon: "🤝", t: "Su valor", d: "Gracias a ella nos <b>cuidamos unos a otros</b> y alcanzamos el desarrollo familiar, comunitario y social." },
+  { icon: "⚠️", t: "Irresponsabilidad", d: "Su <b>antivalor</b>: falta de voluntad para cumplir obligaciones y actos sin considerar sus consecuencias." }
+];
+
+/* ================= Render ================= */
+const nodesGrid = document.getElementById("nodesGrid");
+const svg = document.getElementById("mapSvg");
+const mapArea = document.getElementById("mapArea");
+const overlay = document.getElementById("overlay");
+const sheet = document.getElementById("sheet");
+const hub = document.getElementById("hub");
+
+function buildNodes() {
+  nodesGrid.innerHTML = "";
+  TYPES.forEach((t, i) => {
+    const el = document.createElement("div");
+    el.className = "node";
+    el.style.setProperty("--nc", t.color);
+    el.style.animationDelay = (0.35 + i * 0.14) + "s";
+    el.dataset.id = t.id;
+    el.setAttribute("role", "button");
+    el.setAttribute("tabindex", "0");
+    el.setAttribute("aria-label", "Abrir detalles de " + t.name);
+    el.innerHTML = `
+      <span class="accent"></span>
+      <span class="bump"></span>
+      <div class="nhead">
+        <span class="nico">${t.icon}</span>
+        <h3>${t.name}</h3>
+      </div>
+      <p class="ntag">${t.short}</p>
+      <div class="nfoot"><span>Ver detalles</span><span class="arr">→</span></div>`;
+    el.addEventListener("click", () => openSheet(t, t.color));
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openSheet(t, t.color); }
+    });
+    el.addEventListener("mouseenter", () => setHover(t.id, true));
+    el.addEventListener("mouseleave", () => setHover(t.id, false));
+    nodesGrid.appendChild(el);
+  });
+  requestAnimationFrame(() => {
+    nodesGrid.querySelectorAll(".node").forEach(n => {
+      n.classList.add("show");
+      n.addEventListener("animationend", () => {
+        n.classList.remove("show");
+        n.classList.add("settled");
+      }, { once: true });
+    });
+  });
+}
+
+function buildPillars() {
+  const wrap = document.getElementById("pillars");
+  wrap.innerHTML = "";
+  PILLARS.forEach((p, i) => {
+    const el = document.createElement("div");
+    el.className = "pillar";
+    el.style.setProperty("--nd", (0.12 + i * 0.1) + "s");
+    el.innerHTML = `<span class="picon">${p.icon}</span><h4>${p.t}</h4><p>${p.d}</p>`;
+    wrap.appendChild(el);
+  });
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const p = entry.target;
+      p.style.animationDelay = p.style.getPropertyValue("--nd");
+      p.classList.add("show");
+      p.addEventListener("animationend", () => {
+        p.classList.remove("show");
+        p.classList.add("settled");
+      }, { once: true });
+      io.unobserve(p);
+    });
+  }, { threshold: 0.18 });
+  wrap.querySelectorAll(".pillar").forEach(p => io.observe(p));
+}
+
+function setHover(id, on) {
+  document.querySelectorAll(".node").forEach(n => {
+    const isTarget = n.dataset.id === id;
+    n.style.opacity = on && !isTarget ? 0.55 : "";
+    n.style.filter = on && !isTarget ? "grayscale(.5)" : "";
+  });
+  mapArea.classList.toggle("hovering", on);
+  document.querySelectorAll(".line").forEach(l => {
+    l.classList.toggle("on", l.dataset.id === id);
+    l.classList.toggle("off", on && l.dataset.id !== id);
+  });
+}
+
+/* ================= Mapa radial ================= */
+function layout() {
+  const isMobile = window.innerWidth <= 900;
+  svg.style.display = isMobile ? "none" : "";
+  const nodes = [...nodesGrid.children];
+  if (isMobile) {
+    svg.innerHTML = "";
+    nodes.forEach(n => { n.style.left = ""; n.style.top = ""; });
+    return;
+  }
+
+  const w = mapArea.clientWidth;
+  const h = mapArea.clientHeight;
+  svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+  svg.innerHTML = "";
+
+  const cx = w / 2, cy = h / 2;
+  const radius = Math.min(w * 0.36, h * 0.36);
+
+  nodes.forEach((n, i) => {
+    const angle = (i / 6) * Math.PI * 2 - Math.PI / 2;
+    const x = cx + Math.cos(angle) * radius;
+    const y = cy + Math.sin(angle) * radius;
+    n.style.left = (x - n.offsetWidth / 2) + "px";
+    n.style.top = (y - n.offsetHeight / 2) + "px";
+
+    const t = TYPES[i];
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    const x1 = cx, y1 = cy + 60;
+    const x2 = x, y2 = y;
+    const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+    path.setAttribute("d", `M ${x1} ${y1} C ${mx} ${my - 40}, ${mx} ${my + 40}, ${x2} ${y2}`);
+    path.setAttribute("stroke", t.color);
+    path.setAttribute("stroke-dasharray", "5 7");
+    path.classList.add("line");
+    path.dataset.id = t.id;
+    path.style.setProperty("--lc", t.color);
+    path.style.setProperty("--lo", .5);
+    path.style.animationDelay = (0.5 + i * 0.14) + "s";
+    svg.appendChild(path);
+    path.addEventListener("animationend", () => path.classList.remove("drawn"), { once: true });
+    requestAnimationFrame(() => path.classList.add("drawn"));
+  });
+}
+
+let layoutTimer;
+window.addEventListener("resize", () => {
+  clearTimeout(layoutTimer);
+  layoutTimer = setTimeout(layout, 150);
+});
+window.addEventListener("load", layout);
+
+/* ================= Modal ================= */
+function openSheet(d, color) {
+  sheet.style.setProperty("--mc", color);
+  const subsHtml = (d.subs || []).map(s => `
+    <div class="sub"><h5>${s.t}</h5><p>${s.d}</p></div>`).join("");
+  sheet.innerHTML = `
+    <button class="close" aria-label="Cerrar">✕</button>
+    <div class="sbar"></div>
+    <div class="shead">
+      <div class="sico">${d.icon}</div>
+      <h2 id="sheetTitle">${d.title || d.name}</h2>
+    </div>
+    <p class="sdesc">${d.desc}</p>
+    ${subsHtml ? `<div class="subs">${subsHtml}</div>` : ""}
+    <div class="snote">
+      <span class="key"><span class="g">✦</span> Basado en la presentación «Responsabilidad»</span>
+      <span class="key"><kbd>ESC</kbd> para cerrar</span>
+    </div>`;
+  sheet.querySelector(".close").addEventListener("click", closeSheet);
+  overlay.classList.add("open");
+  sheet.scrollTop = 0;
+  sheet.querySelector(".close").focus();
+}
+
+function closeSheet() { overlay.classList.remove("open"); }
+overlay.addEventListener("click", (e) => { if (e.target === overlay) closeSheet(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeSheet(); });
+
+hub.addEventListener("click", () => openSheet(HUB, HUB.color));
+hub.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openSheet(HUB, HUB.color); }
+});
+
+/* ================= Barra de progreso ================= */
+(function progress() {
+  const bar = document.querySelector("#progress span");
+  addEventListener("scroll", () => {
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+  }, { passive: true });
+})();
+
+/* ================= Partículas ================= */
+(function particles() {
+  const canvas = document.getElementById("particles");
+  const ctx = canvas.getContext("2d");
+  let W, H, dots = [];
+  const N = Math.min(70, Math.floor(innerWidth / 22));
+
+  function size() {
+    W = canvas.width = innerWidth;
+    H = canvas.height = innerHeight;
+  }
+  size();
+  addEventListener("resize", size);
+
+  for (let i = 0; i < N; i++) {
+    dots.push({
+      x: Math.random() * innerWidth,
+      y: Math.random() * innerHeight,
+      r: Math.random() * 1.6 + .4,
+      vx: (Math.random() - .5) * .25,
+      vy: (Math.random() - .5) * .25,
+      a: Math.random() * .5 + .12
+    });
+  }
+
+  (function tick() {
+    ctx.clearRect(0, 0, W, H);
+    for (const d of dots) {
+      d.x += d.vx; d.y += d.vy;
+      if (d.x < 0) d.x = W; if (d.x > W) d.x = 0;
+      if (d.y < 0) d.y = H; if (d.y > H) d.y = 0;
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(217,180,91,${d.a})`;
+      ctx.fill();
+    }
+    requestAnimationFrame(tick);
+  })();
+})();
+
+/* ================= Init ================= */
+buildNodes();
+buildPillars();
+setTimeout(layout, 300);
+</script>
+</body>
+</html>
